@@ -8,9 +8,18 @@
       "scope": "Restaurant pilot readiness",
       "next": "Complete the permissions integration and verify a two-terminal shift.",
       "milestones": [
-        {"label":"Restaurant POS foundation", "state":"complete"},
-        {"label":"Identity and POS permissions integration", "state":"verifying"},
-        {"label":"Two-terminal shift rehearsal", "state":"planned"}
+        {
+          "label": "Restaurant POS foundation",
+          "state": "complete"
+        },
+        {
+          "label": "Identity and POS permissions integration",
+          "state": "verifying"
+        },
+        {
+          "label": "Two-terminal shift rehearsal",
+          "state": "planned"
+        }
       ]
     },
     {
@@ -19,9 +28,18 @@
       "scope": "Backend and generated-client integration",
       "next": "Verify the paired backend and scaffold changes before merging.",
       "milestones": [
-        {"label":"Generated client foundation", "state":"complete"},
-        {"label":"Revised backend integration candidate", "state":"verifying"},
-        {"label":"Integrated acceptance and merge", "state":"planned"}
+        {
+          "label": "Generated client foundation",
+          "state": "complete"
+        },
+        {
+          "label": "Revised backend integration candidate",
+          "state": "verifying"
+        },
+        {
+          "label": "Integrated acceptance and merge",
+          "state": "planned"
+        }
       ]
     },
     {
@@ -30,9 +48,18 @@
       "scope": "Review tooling rollout",
       "next": "Verify the remaining safeguards before broad fleet adoption.",
       "milestones": [
-        {"label":"Shared review workflow improvements", "state":"complete"},
-        {"label":"First consuming project adoption", "state":"complete"},
-        {"label":"Fleet publication safeguards", "state":"verifying"}
+        {
+          "label": "Shared review workflow improvements",
+          "state": "complete"
+        },
+        {
+          "label": "First consuming project adoption",
+          "state": "complete"
+        },
+        {
+          "label": "Fleet publication safeguards",
+          "state": "verifying"
+        }
       ]
     },
     {
@@ -41,9 +68,18 @@
       "scope": "Room-session integration",
       "next": "Verify the updated session logic through the application boundary.",
       "milestones": [
-        {"label":"Native client smoke-test baseline", "state":"complete"},
-        {"label":"Room-session implementation", "state":"in_progress"},
-        {"label":"Integrated application verification", "state":"planned"}
+        {
+          "label": "Native client smoke-test baseline",
+          "state": "complete"
+        },
+        {
+          "label": "Room-session implementation",
+          "state": "in_progress"
+        },
+        {
+          "label": "Integrated application verification",
+          "state": "planned"
+        }
       ]
     },
     {
@@ -52,9 +88,98 @@
       "scope": "Application foundation",
       "next": "Complete audio, native SDK, and desktop playback checks on target devices.",
       "milestones": [
-        {"label":"Application and player review candidate", "state":"complete"},
-        {"label":"Device acceptance", "state":"verifying"},
-        {"label":"Production catalog publishing", "state":"planned"}
+        {
+          "label": "Application and player review candidate",
+          "state": "complete"
+        },
+        {
+          "label": "Device acceptance",
+          "state": "verifying"
+        },
+        {
+          "label": "Production catalog publishing",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "repo": "genius-tube",
+      "name": "GeniusTube",
+      "scope": "Cross-platform application integration",
+      "next": "Complete the cross-platform checks on the revised application boundary.",
+      "milestones": [
+        {
+          "label": "Desktop build foundation",
+          "state": "complete"
+        },
+        {
+          "label": "Application boundary consolidation",
+          "state": "verifying"
+        },
+        {
+          "label": "Cross-platform integration acceptance",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "repo": "GQHSM",
+      "name": "GQHSM",
+      "scope": "State-machine editor modernization",
+      "next": "Verify editor behavior and JSON round-trip compatibility with the native executor.",
+      "milestones": [
+        {
+          "label": "Existing C# visual editor",
+          "state": "complete"
+        },
+        {
+          "label": "Editor modernization",
+          "state": "in_progress"
+        },
+        {
+          "label": "Native executor round-trip acceptance",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "repo": "GQHSM-CPP",
+      "name": "GQHSM-CPP",
+      "scope": "Native state-machine execution",
+      "next": "Confirm the editor-to-runtime JSON contract and cross-platform verification.",
+      "milestones": [
+        {
+          "label": "C++ executor and provisional JSON reader",
+          "state": "complete"
+        },
+        {
+          "label": "Stable editor export compatibility",
+          "state": "verifying"
+        },
+        {
+          "label": "Cross-platform release acceptance",
+          "state": "planned"
+        }
+      ]
+    },
+    {
+      "repo": "GeniusPaymentProcessor",
+      "name": "GeniusPaymentProcessor",
+      "scope": "Payment provider integration",
+      "next": "Finish reproducible client generation and confirm the provider workflow in sandbox.",
+      "milestones": [
+        {
+          "label": "Provider contract candidate",
+          "state": "complete"
+        },
+        {
+          "label": "Generated client build and reproducibility",
+          "state": "verifying"
+        },
+        {
+          "label": "Sandbox integration acceptance",
+          "state": "planned"
+        }
       ]
     }
   ]
