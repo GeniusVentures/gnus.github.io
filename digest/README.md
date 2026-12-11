@@ -49,3 +49,26 @@ are separate measures and must not be added together. An active repository is
 one with any counted activity in the selected window. No private stats are
 included, and the browser makes no GitHub API calls. This first snapshot is
 static; the private editorial schedule does not refresh it.
+
+## Project milestones and private engineering evidence
+
+`projects.json` is a public, reviewed snapshot. Repository names may be shown,
+including private repo names, but do not put private URLs, PR refs, engineer
+names, or raw evidence in this projection. Count completed milestones only
+within each named scope. A passing test on an unmerged candidate does not
+complete an integration milestone. Do not estimate a repo-wide percentage
+from checkboxes or PR counts.
+
+For the private CI collector, retain one evidence record per event, keyed by
+repository, object ID and event type. Start with GitHub PR author and merge
+time, unique human review submissions, issue transitions, workflow conclusions
+bound to exact commits, and GSD milestone acceptances. Normalize identities
+privately, exclude bot accounts and duplicate rerun events, and keep author,
+reviewer, and verifier credit separate. Use rolling team throughput and review
+lead time; for individual views show the work and evidence, not a ranked
+commit-count score. CI cannot infer design time, pairing, or offline reviews;
+let contributors confirm those separately. Run on a trusted private schedule
+with read-only GitHub access. Never upload engineer evidence to this Pages repo.
+
+GeniusSoftwareManager can replace the private collection/reporting layer
+later and continue emitting this same approved public projection.
