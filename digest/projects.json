@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-11",
+  "projects": [
+    {
+      "repo": "genius-ai-boss",
+      "name": "Genius AI Boss",
+      "scope": "Restaurant pilot readiness",
+      "next": "Complete the permissions integration and verify a two-terminal shift.",
+      "milestones": [
+        {"label":"Restaurant POS foundation", "state":"complete"},
+        {"label":"Identity and POS permissions integration", "state":"verifying"},
+        {"label":"Two-terminal shift rehearsal", "state":"planned"}
+      ]
+    },
+    {
+      "repo": "GeniusSoftwareManager",
+      "name": "GeniusSoftwareManager",
+      "scope": "Backend and generated-client integration",
+      "next": "Verify the paired backend and scaffold changes before merging.",
+      "milestones": [
+        {"label":"Generated client foundation", "state":"complete"},
+        {"label":"Revised backend integration candidate", "state":"verifying"},
+        {"label":"Integrated acceptance and merge", "state":"planned"}
+      ]
+    },
+    {
+      "repo": "GeniusDevAgent",
+      "name": "GeniusDevAgent",
+      "scope": "Review tooling rollout",
+      "next": "Verify the remaining safeguards before broad fleet adoption.",
+      "milestones": [
+        {"label":"Shared review workflow improvements", "state":"complete"},
+        {"label":"First consuming project adoption", "state":"complete"},
+        {"label":"Fleet publication safeguards", "state":"verifying"}
+      ]
+    },
+    {
+      "repo": "GeniusCognitiveSystem",
+      "name": "Genius Cognitive System",
+      "scope": "Room-session integration",
+      "next": "Verify the updated session logic through the application boundary.",
+      "milestones": [
+        {"label":"Native client smoke-test baseline", "state":"complete"},
+        {"label":"Room-session implementation", "state":"in_progress"},
+        {"label":"Integrated application verification", "state":"planned"}
+      ]
+    },
+    {
+      "repo": "GeniusFunding",
+      "name": "GeniusFunding",
+      "scope": "Application foundation",
+      "next": "Complete audio, native SDK, and desktop playback checks on target devices.",
+      "milestones": [
+        {"label":"Application and player review candidate", "state":"complete"},
+        {"label":"Device acceptance", "state":"verifying"},
+        {"label":"Production catalog publishing", "state":"planned"}
+      ]
+    }
+  ]
+}
