@@ -34,3 +34,18 @@ AI and compute, Developer tooling, Infrastructure, Games and apps, and
 Documentation. Status values: `landed`, `verifying`, `in_progress`, and
 `planned`. Publish one edition per day. Leave the previous edition unchanged
 on missing or incomplete input. No synthetic entries belong in the live feed.
+
+## Public activity snapshot
+
+`activity.json` is separate from the editorial feed. The dashboard shows the
+last 7 or 14 days in the snapshot, always labeled with the actual date range.
+Refresh it from public repositories only. For each tracked repository, verify
+visibility before collection and query GitHub's public PR search for opened
+and merged timestamps, and the REST commits endpoint for the named integration
+branch. Use Pacific calendar boundaries; reject incomplete search results,
+pagination caps, or unavailable repositories before replacing the last good
+snapshot. A branch commit can also belong to a counted PR; the counters
+are separate measures and must not be added together. An active repository is
+one with any counted activity in the selected window. No private stats are
+included, and the browser makes no GitHub API calls. This first snapshot is
+static; the private editorial schedule does not refresh it.
