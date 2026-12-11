@@ -29,9 +29,17 @@ details{margin-top:.8rem}summary{cursor:pointer}a{color:var(--accent)}
 .breakdown{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.87rem}
 .breakdown :is(th,td){text-align:right;padding:.34rem;border-bottom:1px solid var(--border)}.breakdown :is(th,td):first-child{text-align:left}
 @media(max-width:36rem){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tick{font-size:.65rem}.activity .bar{align-items:flex-start}}
+.projects{margin:2.2rem 0}.projects>header{padding:0;border:0;margin-bottom:1rem}.projects>header h2{font-size:1.65rem;letter-spacing:-.025em}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}.project-card{display:flex;flex-direction:column;gap:.45rem}
+.project-card h3{font-size:1.15rem;margin:0;overflow-wrap:anywhere}.scope-label{color:var(--muted);font-size:.89rem}.tally{font-size:.88rem;font-weight:650;color:var(--accent)}
+meter{width:100%;height:.6rem;display:block;accent-color:var(--accent)}meter::-webkit-meter-bar{background:var(--bg);border:0}meter::-webkit-meter-optimum-value{background:var(--accent)}
+.milestones{list-style:none;padding:0;margin:.25rem 0}.milestones li{display:flex;justify-content:space-between;align-items:baseline;gap:.65rem;border-top:1px solid var(--border);padding:.38rem 0;font-size:.87rem}
+.milestone-state{color:var(--muted);font-size:.79rem;text-align:right;flex-shrink:0}.milestone-state.complete{color:var(--accent)}
+.next-step{margin-top:auto;padding-top:.4rem;color:var(--muted);font-size:.9rem}
 </style></head>
 <body><main><header><div class="brand">Genius Ventures</div><h1>Engineering digest</h1><p class="muted">What moved across the portfolio, what’s being verified, and what’s next.</p><p id="mode" class="muted"></p></header>
-<section class="activity" aria-labelledby="activity-title"><div class="bar"><div><div class="label">Public GitHub activity</div><h2 id="activity-title">Engineering by the numbers</h2></div><select id="range" aria-label="Activity range" disabled><option value="14">14 days</option><option value="7">7 days</option></select></div><p class="muted" id="scope">Loading public activity…</p><div id="activity-data" aria-live="polite"></div></section><div class="bar"><label for="day" class="label">Daily edition</label><select id="day" aria-label="Daily edition"></select></div>
+<section class="activity" aria-labelledby="activity-title"><div class="bar"><div><div class="label">Public GitHub activity</div><h2 id="activity-title">Engineering by the numbers</h2></div><select id="range" aria-label="Activity range" disabled><option value="14">14 days</option><option value="7">7 days</option></select></div><p class="muted" id="scope">Loading public activity…</p><div id="activity-data" aria-live="polite"></div></section><section class="projects" aria-labelledby="projects-title"><header><div class="label">Project milestones</div><h2 id="projects-title">Progress by repository</h2><p class="muted" id="projects-scope">Loading project milestones…</p></header><div class="project-grid" id="projects-data" aria-live="polite"></div></section>
+<div class="bar"><label for="day" class="label">Daily edition</label><select id="day" aria-label="Daily edition"></select></div>
 <section aria-live="polite" id="edition"></section><noscript><p>JavaScript is needed to browse the <a href="./feed.json">public digest feed</a>.</p></noscript>
 <footer>Publication dates use Pacific time. Engineering progress is not a deployment notice or a release forecast.</footer></main>
 <script>
@@ -80,4 +88,4 @@ async function load(){
  }
 }
 load();
-</script><script src="./activity.js" defer></script></body></html>
+</script><script src="./activity.js" defer></script><script src="./projects.js" defer></script></body></html>
