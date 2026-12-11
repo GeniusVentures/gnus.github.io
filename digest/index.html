@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="High-level engineering progress across Genius Ventures projects.">
+<title>Genius Ventures | Engineering Digest</title>
+<style>
+:root{color-scheme:dark;--bg:#10141a;--panel:#191f28;--border:#333e4b;--ink:#f4f6fa;--muted:#b8c3d2;--accent:#a9edcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:68rem;margin:auto;padding:3rem 1.25rem}header{border-bottom:1px solid var(--border);padding-bottom:2rem}
+.brand,.label{text-transform:uppercase;letter-spacing:.12em;font-size:.84rem;font-weight:700;color:var(--accent)}
+h1{font-size:clamp(2.2rem,6vw,4.1rem);line-height:1.04;letter-spacing:-.055em;margin:.65rem 0 .9rem}h2{margin:.4rem 0;font-size:1.4rem}p{margin:.5rem 0}
+.muted{color:var(--muted)}.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.8rem 0 1rem}
+select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--border);padding:.5rem .65rem;border-radius:.5rem}select:focus-visible{outline:2px solid var(--accent)}
+.brief{padding:1.15rem 1.3rem;border-left:3px solid var(--accent);background:var(--panel);margin-bottom:1.2rem}.brief p{font-size:1.12rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}.card{padding:1.2rem 1.3rem;background:var(--panel);border:1px solid var(--border);border-radius:.75rem}.phase{display:inline-block;font-size:.88rem;color:var(--accent);border:1px solid var(--border);border-radius:2rem;padding:.06rem .6rem;margin-bottom:.45rem}
+footer{color:var(--muted);margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.9rem}
+</style></head>
+<body><main><header><div class="brand">Genius Ventures</div><h1>Engineering digest</h1><p class="muted">What moved across the portfolio, what’s being verified, and what’s next.</p><p id="mode" class="muted"></p></header>
+<div class="bar"><label for="day" class="label">Daily edition</label><select id="day" aria-label="Daily edition"></select></div>
+<section aria-live="polite" id="edition"></section><noscript><p>JavaScript is needed to browse the <a href="./feed.json">public digest feed</a>.</p></noscript>
+<footer>Publication dates use Pacific time. Engineering progress is not a deployment notice or a release forecast.</footer></main>
+<script>
+'use strict';
+const day=document.getElementById('day'), edition=document.getElementById('edition');
+let editions=[];
+const mode=document.getElementById('mode');
+day.disabled=true;
+mode.textContent='Loading the public digest…';
+function el(tag, value, className){const x=document.createElement(tag);if(value)x.textContent=value;if(className)x.className=className;return x;}
+function dateLabel(s){return new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'));}
+const label={landed:'Landed',verifying:'Verifying',in_progress:'In progress',planned:'Planned'};
+function draw(){
+ const d=editions.find(x=>x.date===day.value);edition.replaceChildren();
+ if(!d){edition.append(el('p','No editions have been published yet.','muted'));return;}
+ const brief=el('section','','brief');brief.append(el('h2',dateLabel(d.date)),el('p',d.summary));edition.append(brief);
+ const g=el('div','','grid');
+ for(const u of d.updates){const c=el('article','','card');c.append(el('span',label[u.status],'phase'),el('h2',u.area),el('p',u.text));g.append(c);}
+ if(d.updates.length)edition.append(g);
+}
+day.addEventListener('change',draw);
+const areas=new Set(['Business software','AI and compute','Developer tooling','Infrastructure','Games and apps','Documentation']);
+function validEdition(row){
+ return row && typeof row.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date)
+ && !Number.isNaN(Date.parse(row.date+'T12:00:00Z'))
+ && typeof row.summary==='string' && row.summary.length<=420 && Array.isArray(row.updates)
+ && row.updates.length<=6 && row.updates.every(u=>u && areas.has(u.area) && Object.hasOwn(label,u.status)
+ && typeof u.text==='string' && u.text.length<=320);
+}
+async function load(){
+ try {
+  const res=await fetch('./feed.json',{credentials:'omit',cache:'no-cache',redirect:'error'});
+  if(!res.ok) throw Error('Feed unavailable');
+  const feed=await res.json();
+  if(feed.schema_version!==1 || !Array.isArray(feed.editions) || feed.editions.length>90
+     || !feed.editions.every(validEdition) || new Set(feed.editions.map(d=>d.date)).size!==feed.editions.length)
+    throw Error('Invalid feed');
+  editions=[...feed.editions].sort((a,b)=>b.date.localeCompare(a.date));
+  for(const d of editions){const o=el('option',dateLabel(d.date));o.value=d.date;day.append(o);}
+  day.disabled=!editions.length;
+  mode.textContent=editions.length?'Published engineering updates':'Awaiting the first published edition';
+  draw();
+ }catch{
+  mode.textContent='The public digest is temporarily unavailable.';
+  edition.replaceChildren();
+ }
+}
+load();
+</script></body></html>
