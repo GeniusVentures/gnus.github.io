@@ -36,8 +36,11 @@ meter{width:100%;height:.6rem;display:block;accent-color:var(--accent)}meter::-w
 .milestones{list-style:none;padding:0;margin:.25rem 0}.milestones li{display:flex;justify-content:space-between;align-items:baseline;gap:.65rem;border-top:1px solid var(--border);padding:.38rem 0;font-size:.87rem}
 .milestone-state{color:var(--muted);font-size:.79rem;text-align:right;flex-shrink:0}.milestone-state.complete{color:var(--accent)}
 .next-step{margin-top:auto;padding-top:.4rem;color:var(--muted);font-size:.9rem}
+.foundation{margin:2rem 0}.foundation>header{border:0;padding:0;margin-bottom:1rem}.foundation h2{font-size:1.65rem;letter-spacing:-.025em}.foundation-card h3{margin:0 0 .2rem}
+.pin-list{display:grid;gap:.4rem;padding-left:1.2rem}.pin-list li{overflow-wrap:anywhere}.pin-list code{display:inline-block;margin-left:.35rem;color:var(--accent);font-size:.82rem}.pin-meta{color:var(--muted);font-size:.86rem}.foundation-card summary{font-size:.92rem}
 </style></head>
 <body><main><header><div class="brand">Genius Ventures</div><h1>Engineering digest</h1><p class="muted">What moved across the portfolio, what’s being verified, and what’s next.</p><p id="mode" class="muted"></p></header>
+<section class="foundation" aria-labelledby="foundation-title"><header><div class="label">Always tracked</div><h2 id="foundation-title">Foundation &amp; dependency pins</h2><p id="foundation-scope" class="muted">Loading foundation snapshots…</p></header><div class="project-grid" id="foundation-data" aria-live="polite"></div></section>
 <section class="activity" aria-labelledby="activity-title"><div class="bar"><div><div class="label">Public GitHub activity</div><h2 id="activity-title">Engineering by the numbers</h2></div><select id="range" aria-label="Activity range" disabled><option value="14">14 days</option><option value="7">7 days</option></select></div><p class="muted" id="scope">Loading public activity…</p><div id="activity-data" aria-live="polite"></div></section><section class="projects" aria-labelledby="projects-title"><header><div class="label">Project milestones</div><h2 id="projects-title">Progress by repository</h2><p class="muted" id="projects-scope">Loading project milestones…</p></header><div class="project-grid" id="projects-data" aria-live="polite"></div></section>
 <div class="bar"><label for="day" class="label">Daily edition</label><select id="day" aria-label="Daily edition"></select></div>
 <section aria-live="polite" id="edition"></section><noscript><p>JavaScript is needed to browse the <a href="./feed.json">public digest feed</a>.</p></noscript>
@@ -88,4 +91,4 @@ async function load(){
  }
 }
 load();
-</script><script src="./activity.js" defer></script><script src="./projects.js" defer></script></body></html>
+</script><script src="./activity.js" defer></script><script src="./projects.js" defer></script><script src="./foundation.js" defer></script></body></html>
