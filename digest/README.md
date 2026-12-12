@@ -52,7 +52,7 @@ static; the private editorial schedule does not refresh it.
 
 ## Repository status and private engineering evidence
 
-`projects.json` schema v2 is a reviewed public projection. It separates
+`projects.json` schema v3 is a reviewed public projection. It separates
 established capability from current focus and records the evidence type
 without exposing private references. Repository names may be shown; private
 URLs, engineer names, raw project artifacts, and internal identifiers stay
@@ -80,6 +80,22 @@ with read-only GitHub access. Never upload engineer evidence to this Pages repo.
 
 GeniusSoftwareManager can replace the private collection/reporting layer
 later and continue emitting this same approved public projection.
+
+### Phase roadmap
+
+Each card can include one ordered roadmap or milestone list. The default
+window shows up to two items before and after the current phase. Expanding
+shows all items in a bounded, keyboard-scrollable panel. A maintained project
+can show a delivered milestone with no current phase.
+
+The percentage is computed from the same plan list or explicitly labeled
+checklist used for both counts. A full bar is not an acceptance claim:
+phase state separately reflects verification, integration, or completion.
+If the source has no fixed denominator, or the records conflict, leave
+`progress` null. Use the current plan and actual closeout evidence to
+reconcile stale roadmap rows. Do not publish raw planning records, private
+links, release dates, or other unpublished details. This file is a reviewed
+snapshot, not a browser-side collector.
 
 ## Always-tracked foundation
 

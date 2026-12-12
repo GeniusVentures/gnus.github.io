@@ -39,6 +39,19 @@ meter{width:100%;height:.6rem;display:block;accent-color:var(--accent)}meter::-w
 .next-step{margin-top:auto;padding-top:.4rem;color:var(--muted);font-size:.9rem}
 .foundation{margin:2rem 0}.foundation>header{border:0;padding:0;margin-bottom:1rem}.foundation h2{font-size:1.65rem;letter-spacing:-.025em}.foundation-card h3{margin:0 0 .2rem}
 .pin-list{display:grid;gap:.4rem;padding-left:1.2rem}.pin-list li{overflow-wrap:anywhere}.pin-list code{display:inline-block;margin-left:.35rem;color:var(--accent);font-size:.82rem}.pin-meta{color:var(--muted);font-size:.86rem}.foundation-card summary{font-size:.92rem}
+.roadmap{margin:.45rem 0;border-top:1px solid var(--border);padding-top:.65rem}
+.roadmap-title{font-size:.82rem;margin:0 0 .45rem;color:var(--muted);letter-spacing:.025em}
+.roadmap-list{position:relative;list-style:none;padding:0;margin:0;display:grid;gap:.36rem}
+.roadmap-scroll{max-block-size:21rem;overflow-y:auto;scrollbar-gutter:stable}
+.roadmap-row{padding:.48rem .55rem;border:1px solid transparent;border-radius:.5rem;background:var(--bg);min-width:0}
+.roadmap-current{border-color:#4d8d71;background:#172922}
+.roadmap-row-title{font-size:.86rem;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.roadmap-meta{font-size:.74rem;color:var(--muted)}.roadmap-row-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.12rem .6rem;margin-top:.16rem}
+.roadmap-percent{font-variant-numeric:tabular-nums;color:var(--accent)}
+.roadmap-progress{display:block;width:100%;height:.42rem;margin-top:.35rem;accent-color:#65d5a2;border:0;border-radius:2rem;overflow:hidden;background:#344239}
+.roadmap-progress::-webkit-progress-bar{background:#344239}.roadmap-progress::-webkit-progress-value{background:#65d5a2}.roadmap-progress::-moz-progress-bar{background:#65d5a2}
+.roadmap-toggle{margin-top:.5rem;font:inherit;font-size:.82rem;color:var(--accent);padding:.4rem .6rem;min-height:2rem;background:transparent;border:1px solid var(--border);border-radius:.45rem;cursor:pointer}
+.roadmap-toggle:focus-visible,.roadmap-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style></head>
 <body><main><header><div class="brand">Genius Ventures</div><h1>Engineering digest</h1><p class="muted">What moved across the portfolio, what’s being verified, and what’s next.</p><p id="mode" class="muted"></p></header>
 <section class="foundation" aria-labelledby="launch-title"><header><div class="label">Network launch status</div><h2 id="launch-title">SuperGenius mainnet</h2><p class="muted">Native network activation and EVM token contracts are separate milestones.</p></header>
