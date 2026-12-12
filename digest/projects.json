@@ -1,206 +1,86 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "as_of": "2026-12-11",
   "projects": [
     {
       "repo": "genius-ai-boss",
       "name": "Genius AI Boss",
-      "scope": "Restaurant pilot readiness",
-      "next": "Complete the permissions integration and verify a two-terminal shift.",
-      "milestones": [
-        {
-          "label": "Restaurant POS foundation",
-          "state": "complete"
-        },
-        {
-          "label": "Identity and POS permissions integration",
-          "state": "verifying"
-        },
-        {
-          "label": "Two-terminal shift rehearsal",
-          "state": "planned"
-        }
-      ]
+      "status": "verifying",
+      "baseline": "C++ business rules and OpenAPI integration are established.",
+      "current": "Refactor Coupling v3.0: Phase 23.2 identity hardening is in integration. Durable payment recovery follows.",
+      "basis": "planning"
     },
     {
       "repo": "GeniusSoftwareManager",
       "name": "GeniusSoftwareManager",
-      "scope": "Backend and generated-client integration",
-      "next": "Verify the paired backend and scaffold changes before merging.",
-      "milestones": [
-        {
-          "label": "Generated client foundation",
-          "state": "complete"
-        },
-        {
-          "label": "Revised backend integration candidate",
-          "state": "verifying"
-        },
-        {
-          "label": "Integrated acceptance and merge",
-          "state": "planned"
-        }
-      ]
+      "status": "verifying",
+      "baseline": "The backend quality work is implemented on the review candidate.",
+      "current": "Backend Phase 02.1: verify the combined backend and scaffold changes before integration. The storage adapter is part of this GSM workstream.",
+      "basis": "workstream"
     },
     {
       "repo": "GeniusDevAgent",
       "name": "GeniusDevAgent",
-      "scope": "Review tooling rollout",
-      "next": "Verify the remaining safeguards before broad fleet adoption.",
-      "milestones": [
-        {
-          "label": "Shared review workflow improvements",
-          "state": "complete"
-        },
-        {
-          "label": "First consuming project adoption",
-          "state": "complete"
-        },
-        {
-          "label": "Fleet publication safeguards",
-          "state": "verifying"
-        }
-      ]
+      "status": "maintained",
+      "baseline": "Shared engineering and review tooling is in use.",
+      "current": "Review workflow improvements are merged. Broader automated repository publication remains under verification.",
+      "basis": "repo"
     },
     {
       "repo": "GeniusCognitiveSystem",
       "name": "Genius Cognitive System",
-      "scope": "Room-session integration",
-      "next": "Verify the updated session logic through the application boundary.",
-      "milestones": [
-        {
-          "label": "Native client smoke-test baseline",
-          "state": "complete"
-        },
-        {
-          "label": "Room-session implementation",
-          "state": "in_progress"
-        },
-        {
-          "label": "Integrated application verification",
-          "state": "planned"
-        }
-      ]
+      "status": "in_progress",
+      "baseline": "The app has a working native-client baseline.",
+      "current": "Phase 04.1 room-session changes are on a candidate branch; verification must target that exact app and native build.",
+      "basis": "candidate"
     },
     {
       "repo": "GeniusFunding",
       "name": "GeniusFunding",
-      "scope": "Application foundation",
-      "next": "Complete audio, native SDK, and desktop playback checks on target devices.",
-      "milestones": [
-        {
-          "label": "Application and player review candidate",
-          "state": "complete"
-        },
-        {
-          "label": "Device acceptance",
-          "state": "verifying"
-        },
-        {
-          "label": "Production catalog publishing",
-          "state": "planned"
-        }
-      ]
+      "status": "verifying",
+      "baseline": "The Phase 1 app shell and player are implemented on the review candidate.",
+      "current": "App Shell & De-Risk Spikes: audio, native SDK and desktop playback acceptance are still open.",
+      "basis": "planning"
     },
     {
       "repo": "genius-tube",
       "name": "GeniusTube",
-      "scope": "Cross-platform application integration",
-      "next": "Complete the cross-platform checks on the revised application boundary.",
-      "milestones": [
-        {
-          "label": "Desktop build foundation",
-          "state": "complete"
-        },
-        {
-          "label": "Application boundary consolidation",
-          "state": "verifying"
-        },
-        {
-          "label": "Cross-platform integration acceptance",
-          "state": "planned"
-        }
-      ]
+      "status": "verifying",
+      "baseline": "The native peer, public-media work and desktop build foundation are established.",
+      "current": "Phase 02.2 architecture repair is in draft. Cross-platform integration checks are still needed before merge.",
+      "basis": "planning"
     },
     {
       "repo": "GQHSM",
       "name": "GQHSM",
-      "scope": "State-machine editor modernization",
-      "next": "Verify editor behavior and JSON round-trip compatibility with the native executor.",
-      "milestones": [
-        {
-          "label": "Existing C# visual editor",
-          "state": "complete"
-        },
-        {
-          "label": "Editor modernization",
-          "state": "in_progress"
-        },
-        {
-          "label": "Native executor round-trip acceptance",
-          "state": "planned"
-        }
-      ]
+      "status": "in_progress",
+      "baseline": "The existing visual state-machine editor is available.",
+      "current": "Editor modernization is the current direction. No published completion baseline was found.",
+      "basis": "repo"
     },
     {
       "repo": "GQHSM-CPP",
       "name": "GQHSM-CPP",
-      "scope": "Native state-machine execution",
-      "next": "Confirm the editor-to-runtime JSON contract and cross-platform verification.",
-      "milestones": [
-        {
-          "label": "C++ executor and provisional JSON reader",
-          "state": "complete"
-        },
-        {
-          "label": "Stable editor export compatibility",
-          "state": "verifying"
-        },
-        {
-          "label": "Cross-platform release acceptance",
-          "state": "planned"
-        }
-      ]
+      "status": "in_progress",
+      "baseline": "The C++ executor and provisional JSON model are implemented.",
+      "current": "The editor and native executor still need an agreed export contract and cross-platform validation.",
+      "basis": "planning"
     },
     {
       "repo": "GeniusPaymentProcessor",
       "name": "GeniusPaymentProcessor",
-      "scope": "Payment provider integration",
-      "next": "Finish reproducible client generation and confirm the provider workflow in sandbox.",
-      "milestones": [
-        {
-          "label": "Provider contract candidate",
-          "state": "complete"
-        },
-        {
-          "label": "Generated client build and reproducibility",
-          "state": "verifying"
-        },
-        {
-          "label": "Sandbox integration acceptance",
-          "state": "planned"
-        }
-      ]
+      "status": "verifying",
+      "baseline": "The implementation workstream records completed plans for the generated client foundation.",
+      "current": "Phase 06: final verification and phase closeout remain open.",
+      "basis": "workstream"
     },
     {
       "repo": "openapi-cpp-scaffolding",
       "name": "OpenAPI C++ Scaffolding",
-      "scope": "Shared server framework integration",
-      "next": "Finish the software-management adapter review and verify the shared framework in its consuming apps.",
-      "milestones": [
-        {
-          "label": "Shared permission interface approved in the integration branch",
-          "state": "complete"
-        },
-        {
-          "label": "Software-management storage adapter",
-          "state": "verifying"
-        },
-        {
-          "label": "Consuming-app integration verification",
-          "state": "planned"
-        }
-      ]
+      "status": "maintained",
+      "baseline": "The shared C++ server scaffold is implemented and in use.",
+      "current": "Consumer-specific integrations are tracked under their apps. The GSM storage adapter appears under GeniusSoftwareManager.",
+      "basis": "repo"
     }
   ]
 }
