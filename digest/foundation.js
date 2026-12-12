@@ -38,10 +38,9 @@
       if(r.submodules.length){
         const ul=make('ul',null,'pin-list');
         for(const p of r.submodules){
-          const li=make('li'), link=make('a',p.path), code=make('code',p.revision.slice(0,8));
-          link.href=repo+'/tree/'+r.revision+'/'+p.path.split('/').map(encodeURIComponent).join('/');
+          const li=make('li'), path=make('span',p.path), code=make('code',p.revision.slice(0,8));
           code.title=p.revision;
-          li.append(link,code);ul.append(li);
+          li.append(path,code);ul.append(li);
         }
         details.append(ul);
       } else details.append(make('p','No direct submodules in this snapshot.','muted'));
