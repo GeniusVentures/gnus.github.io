@@ -1,47 +1,40 @@
 'use strict';
 (() => {
-  const scope = document.getElementById('projects-scope');
-  const grid = document.getElementById('projects-data');
-  const states = {complete:'Complete',verifying:'Verifying',in_progress:'In progress',planned:'Planned'};
-  const short = (v,n) => typeof v === 'string' && v.trim().length > 0 && v.length <= n;
-  const keys = (value,names) => value && typeof value === 'object' &&
-      Object.keys(value).length === names.length && names.every(n=>Object.hasOwn(value,n));
-  const el = (tag,value,className) => {
-    const node=document.createElement(tag);
-    if(value!=null)node.textContent=value;
-    if(className)node.className=className;
-    return node;
-  };
-  function valid(d){
-    return keys(d,['schema_version','as_of','projects']) && d.schema_version===1 &&
-      typeof d.as_of==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d.as_of) &&
-      Number.isFinite(Date.parse(d.as_of)) && Array.isArray(d.projects) && d.projects.length<=150 &&
-      new Set(d.projects.map(p=>p?.repo?.toLowerCase?.())).size===d.projects.length &&
-      d.projects.every(p=>keys(p,['repo','name','scope','next','milestones']) &&
-       typeof p.repo==='string' && /^[a-zA-Z0-9_.-]{1,100}$/.test(p.repo) &&
-       short(p.name,100) && short(p.scope,100) && short(p.next,200) &&
-       Array.isArray(p.milestones) && p.milestones.length>0 && p.milestones.length<=10 &&
-       p.milestones.every(m=>keys(m,['label','state']) && short(m.label,110) && Object.hasOwn(states,m.state)) &&
-       new Set(p.milestones.map(m=>m.label)).size===p.milestones.length);
+  const scope=document.getElementById('projects-scope');
+  const grid=document.getElementById('projects-data');
+  const statuses={maintained:'In use · maintained',verifying:'Verification in progress',in_progress:'Implementation in progress',planned:'Planned'};
+  const sources={planning:'Repository planning records',workstream:'Active workstream records',repo:'Repository and release evidence',candidate:'Candidate branch and verification evidence'};
+  const keys=(obj,names)=>obj && typeof obj==='object' && Object.keys(obj).length===names.length && names.every(k=>Object.hasOwn(obj,k));
+  const short=(v,max)=>typeof v==='string' && v.trim().length>0 && v.length<=max;
+  const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
+  function valid(data){
+    return keys(data,['schema_version','as_of','projects']) && data.schema_version===2 &&
+      typeof data.as_of==='string' && /^\d{4}-\d{2}-\d{2}$/.test(data.as_of) && Number.isFinite(Date.parse(data.as_of)) &&
+      Array.isArray(data.projects) && data.projects.length<=150 &&
+      new Set(data.projects.map(p=>p?.repo?.toLowerCase?.())).size===data.projects.length &&
+      data.projects.every(p=>keys(p,['repo','name','status','baseline','current','basis']) &&
+        typeof p.repo==='string' && /^[a-zA-Z0-9_.-]{1,100}$/.test(p.repo) &&
+        short(p.name,100) && Object.hasOwn(statuses,p.status) && Object.hasOwn(sources,p.basis) &&
+        short(p.baseline,250) && short(p.current,350));
   }
-  function draw(d){
-    scope.textContent='As of '+new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(d.as_of+'T12:00:00Z'))+
-      ' • '+d.projects.length+' tracked repositories. Counts apply to the named milestone scope, not the whole project.';
+  function section(label,text){
+    const wrapper=el('div',null,'status-section');
+    wrapper.append(el('strong',label),el('p',text));return wrapper;
+  }
+  function draw(data){
+    scope.textContent='As of '+new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'}).format(new Date(data.as_of+'T12:00:00Z'))+
+      ' • '+data.projects.length+' tracked repositories. Established software and current work are shown separately.';
     grid.replaceChildren();
-    for(const p of d.projects){
-      const done=p.milestones.filter(m=>m.state==='complete').length;
+    for(const p of data.projects){
       const card=el('article',null,'card project-card');
-      card.append(el('h3',p.name),el('span',p.scope,'scope-label'),el('span',done+' of '+p.milestones.length+' tracked milestones complete','tally'));
-      const meter=el('meter');meter.min=0;meter.max=p.milestones.length;meter.value=done;
-      meter.setAttribute('aria-label',p.name+' tracked milestone completion');card.append(meter);
-      const list=el('ul',null,'milestones');
-      for(const m of p.milestones){const row=el('li');row.append(el('span',m.label),el('span',states[m.state],'milestone-state '+m.state));list.append(row);}
-      card.append(list,el('p','Next: '+p.next,'next-step'));grid.append(card);
+      card.append(el('span',statuses[p.status],'phase'),el('h3',p.name),section('Established',p.baseline),
+        section('Current focus',p.current),el('span','Based on: '+sources[p.basis],'status-basis'));
+      grid.append(card);
     }
-    if(!d.projects.length)grid.append(el('p','No project milestones have been published yet.','muted'));
+    if(!data.projects.length)grid.append(el('p','No repository status has been published yet.','muted'));
   }
   return fetch('./projects.json',{credentials:'omit',cache:'no-cache',redirect:'error'})
     .then(r=>{if(!r.ok)throw Error('unavailable');return r.json();})
-    .then(d=>{if(!valid(d))throw Error('invalid data');draw(d);})
-    .catch(()=>{scope.textContent='Project milestones are unavailable.';grid.replaceChildren();});
+    .then(d=>{if(!valid(d))throw Error('invalid');draw(d);})
+    .catch(()=>{scope.textContent='Repository status is unavailable.';grid.replaceChildren();});
 })();
