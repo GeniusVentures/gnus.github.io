@@ -72,3 +72,20 @@ with read-only GitHub access. Never upload engineer evidence to this Pages repo.
 
 GeniusSoftwareManager can replace the private collection/reporting layer
 later and continue emitting this same approved public projection.
+
+## Always-tracked foundation
+
+`foundation.json` keeps SuperGenius, ThirdParty, GeniusSDK and TokenContracts
+visible independently of the active-project roster and activity counters.
+Snapshots come from the public `main` commit of each repository. Pin rows are
+the direct Git tree entries with mode `160000` (including submodule paths
+under ordinary directories). The snapshot does not recurse inside a pinned
+submodule or claim that the same revision is deployed or pinned by another
+repository.
+
+To refresh, resolve each public main ref to a commit and tree; read all pin
+rows from that exact tree, rejecting truncated responses, and update the
+snapshot date and recorded branch revision together. Links point into the
+immutable parent tree. No private GitHub credential or browser-side GitHub
+API request is needed. The private editorial job does not publish these
+updates, and no scheduled public snapshot refresh is enabled.
