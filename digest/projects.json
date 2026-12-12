@@ -181,6 +181,26 @@
           "state": "planned"
         }
       ]
+    },
+    {
+      "repo": "openapi-cpp-scaffolding",
+      "name": "OpenAPI C++ Scaffolding",
+      "scope": "Shared server framework integration",
+      "next": "Finish the software-management adapter review and verify the shared framework in its consuming apps.",
+      "milestones": [
+        {
+          "label": "Shared permission interface approved in the integration branch",
+          "state": "complete"
+        },
+        {
+          "label": "Software-management storage adapter",
+          "state": "verifying"
+        },
+        {
+          "label": "Consuming-app integration verification",
+          "state": "planned"
+        }
+      ]
     }
   ]
 }
