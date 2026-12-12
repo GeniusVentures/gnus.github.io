@@ -50,14 +50,22 @@ one with any counted activity in the selected window. No private stats are
 included, and the browser makes no GitHub API calls. This first snapshot is
 static; the private editorial schedule does not refresh it.
 
-## Project milestones and private engineering evidence
+## Repository status and private engineering evidence
 
-`projects.json` is a public, reviewed snapshot. Repository names may be shown,
-including private repo names, but do not put private URLs, PR refs, engineer
-names, or raw evidence in this projection. Count completed milestones only
-within each named scope. A passing test on an unmerged candidate does not
-complete an integration milestone. Do not estimate a repo-wide percentage
-from checkboxes or PR counts.
+`projects.json` schema v2 is a reviewed public projection. It separates
+established capability from current focus and records the evidence type
+without exposing private references. Repository names may be shown; private
+URLs, engineer names, raw project artifacts, and internal identifiers stay
+out of this projection.
+
+For status, prefer the active workstream's `STATE.md`, `ROADMAP.md`, and
+verification/acceptance records over a generic or stale root state file.
+Check candidate vs. merged revisions. Do not count a phase as accepted
+because its implementation tasks are checked off. Conflicting or missing
+scope denominators stay unquantified; this version does not display
+completion meters. For maintained libraries, use repository/release evidence
+and attribute a downstream integration to its consuming project rather than
+subtracting it from the library's readiness.
 
 For the private CI collector, retain one evidence record per event, keyed by
 repository, object ID and event type. Start with GitHub PR author and merge
