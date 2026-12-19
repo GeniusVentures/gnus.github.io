@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-18",
   "projects": [
     {
       "repo": "genius-ai-boss",
@@ -278,7 +278,11 @@
             "id": "1",
             "title": "App shell and early validation",
             "state": "verifying",
-            "progress": null
+            "progress": {
+              "done": 5,
+              "total": 6,
+              "unit": "plans"
+            }
           },
           {
             "id": "2",

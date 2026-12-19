@@ -1,14 +1,26 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-18",
   "repositories": [
     {
       "repo": "SuperGenius",
       "name": "SuperGenius",
       "branch": "main",
-      "revision": "8d6770b1000b7c35d54bd4210296f2545413e76c",
-      "committed_at": "2026-10-13T16:10:35Z",
+      "revision": "3ab367ba88e52841144116f1ae5497e60bdc5617",
+      "committed_at": "2026-12-15T21:53:34Z",
       "submodules": [
+        {
+          "path": "GeniusKDF",
+          "revision": "f93495c27d8dadf689ec73f00ae0a212c71323d2"
+        },
+        {
+          "path": "ProofSystem",
+          "revision": "a107566e745797f821d18d84994d4280b84f1cdc"
+        },
+        {
+          "path": "SGProcessingManager",
+          "revision": "89d161b08f7995e924792ecf900c1ed0e50b58aa"
+        },
         {
           "path": "docs",
           "revision": "c6d8c83426867bc511bef627eb4d27b5d6a7f716"
@@ -18,20 +30,8 @@
           "revision": "5feb77a3a3502a942eb8ae139116718681e03be0"
         },
         {
-          "path": "GeniusKDF",
-          "revision": "f93495c27d8dadf689ec73f00ae0a212c71323d2"
-        },
-        {
           "path": "gRPCForSuperGenius",
           "revision": "fc6fe83a62af5ef55df73d57b81786b861b006ea"
-        },
-        {
-          "path": "ProofSystem",
-          "revision": "a107566e745797f821d18d84994d4280b84f1cdc"
-        },
-        {
-          "path": "SGProcessingManager",
-          "revision": "89d161b08f7995e924792ecf900c1ed0e50b58aa"
         }
       ]
     },
@@ -47,12 +47,40 @@
           "revision": "4f448436cc9116de2ad8b2796f83d572cbc5b74e"
         },
         {
-          "path": "boost",
-          "revision": "ab7968a0bbcf574a7859240d1d8443f58ed6f6cf"
-        },
-        {
           "path": "Boost.DI",
           "revision": "762361672db3400de55bfb3cd38c94905fcfb87f"
+        },
+        {
+          "path": "GSL",
+          "revision": "bd0d64400cb80c0e2cdf790a2f95650edc087a28"
+        },
+        {
+          "path": "GTest",
+          "revision": "52eb8108c5bdec04579160ae17225d66034bd723"
+        },
+        {
+          "path": "MNN",
+          "revision": "01b6f314493f23570212dd21780744cd7bebf8b8"
+        },
+        {
+          "path": "MoltenVK",
+          "revision": "e97ec49663692b3fe25d20f40fc7789f4d4df4f9"
+        },
+        {
+          "path": "SQLiteModernCpp",
+          "revision": "5290028307270355d4a901a111b1fcb3820c6e7e"
+        },
+        {
+          "path": "Vulkan-Headers",
+          "revision": "e3b1eec08173d6b825cd3ac88c885a63b621504a"
+        },
+        {
+          "path": "Vulkan-Loader",
+          "revision": "5f157b62e333c63260d05d81bf66faa216ab0fb8"
+        },
+        {
+          "path": "boost",
+          "revision": "ab7968a0bbcf574a7859240d1d8443f58ed6f6cf"
         },
         {
           "path": "build/Android/Boost-for-Android",
@@ -77,14 +105,6 @@
         {
           "path": "gnus_upnp",
           "revision": "5aec637f45df67924c14b278852c5e08445682ce"
-        },
-        {
-          "path": "GSL",
-          "revision": "bd0d64400cb80c0e2cdf790a2f95650edc087a28"
-        },
-        {
-          "path": "GTest",
-          "revision": "52eb8108c5bdec04579160ae17225d66034bd723"
         },
         {
           "path": "hat-trie",
@@ -117,14 +137,6 @@
         {
           "path": "libssh2",
           "revision": "a312b43325e3383c865a87bb1d26cb52e3292641"
-        },
-        {
-          "path": "MNN",
-          "revision": "01b6f314493f23570212dd21780744cd7bebf8b8"
-        },
-        {
-          "path": "MoltenVK",
-          "revision": "e97ec49663692b3fe25d20f40fc7789f4d4df4f9"
         },
         {
           "path": "openssl",
@@ -163,24 +175,12 @@
           "revision": "9617e229fc85c60a91f04a2aa7df5d3795160473"
         },
         {
-          "path": "SQLiteModernCpp",
-          "revision": "5290028307270355d4a901a111b1fcb3820c6e7e"
-        },
-        {
           "path": "stb",
           "revision": "ae721c50eaf761660b4f90cc590453cdb0c2acd0"
         },
         {
           "path": "vk-bootstrap",
           "revision": "556b79b165386f6c1a18362d30f2a076fdaa2778"
-        },
-        {
-          "path": "Vulkan-Headers",
-          "revision": "e3b1eec08173d6b825cd3ac88c885a63b621504a"
-        },
-        {
-          "path": "Vulkan-Loader",
-          "revision": "5f157b62e333c63260d05d81bf66faa216ab0fb8"
         },
         {
           "path": "wallet-core",
@@ -221,6 +221,10 @@
       "committed_at": "2026-10-02T19:05:03Z",
       "submodules": [
         {
+          "path": "ZoKrates",
+          "revision": "9970ecda8f135ba4a0ae6ad6f088842ac85f1d43"
+        },
+        {
           "path": "erc20-gnus-proxy",
           "revision": "a78ab52f8983036041fa66887bf210afbda6ffcf"
         },
@@ -231,10 +235,6 @@
         {
           "path": "sushi-assets",
           "revision": "44baa86c8c3df0f1e3c245ce04addf4f724e6ab0"
-        },
-        {
-          "path": "ZoKrates",
-          "revision": "9970ecda8f135ba4a0ae6ad6f088842ac85f1d43"
         }
       ]
     }
