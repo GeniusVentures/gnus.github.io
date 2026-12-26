@@ -13,23 +13,6 @@
   ],
   "days": [
     {
-      "date": "2026-12-11",
-      "repos": [
-        {
-          "repo": "thirdparty",
-          "created": 0,
-          "merged": 0,
-          "commits": 1
-        },
-        {
-          "repo": "openapi-cpp-scaffolding",
-          "created": 0,
-          "merged": 1,
-          "commits": 11
-        }
-      ]
-    },
-    {
       "date": "2026-12-12",
       "repos": [
         {
@@ -209,6 +192,10 @@
     },
     {
       "date": "2026-12-24",
+      "repos": []
+    },
+    {
+      "date": "2026-12-25",
       "repos": []
     }
   ],
