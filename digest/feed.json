@@ -2,6 +2,11 @@
   "schema_version": 1,
   "editions": [
     {
+      "date": "2026-12-28",
+      "summary": "Seven days through 2026-12-28 Pacific time, including today so far. Across 7 public repositories, teams opened 3 pull requests and merged 1. The develop branches recorded 3 commits. Pull requests and commits can overlap. We checked current plan counts for 2 of 10 projects. Other cards retain their last reviewed figures.",
+      "updates": []
+    },
+    {
       "date": "2026-12-25",
       "summary": "Seven days through 2026-12-25 Pacific time, including today so far. Across 7 public repositories, teams opened 6 pull requests and merged 7. The develop branches recorded 26 commits. Pull requests and commits can overlap. We checked current plan counts for 2 of 10 projects. Other cards retain their last reviewed figures.",
       "updates": []

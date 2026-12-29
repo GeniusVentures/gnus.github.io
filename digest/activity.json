@@ -13,32 +13,6 @@
   ],
   "days": [
     {
-      "date": "2026-12-12",
-      "repos": [
-        {
-          "repo": "openapi-cpp-scaffolding",
-          "created": 0,
-          "merged": 1,
-          "commits": 0
-        }
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "repos": []
-    },
-    {
-      "date": "2026-12-14",
-      "repos": [
-        {
-          "repo": "SuperGenius",
-          "created": 0,
-          "merged": 0,
-          "commits": 26
-        }
-      ]
-    },
-    {
       "date": "2026-12-15",
       "repos": [
         {
@@ -197,6 +171,32 @@
     {
       "date": "2026-12-25",
       "repos": []
+    },
+    {
+      "date": "2026-12-26",
+      "repos": []
+    },
+    {
+      "date": "2026-12-27",
+      "repos": [
+        {
+          "repo": "openapi-cpp-scaffolding",
+          "created": 1,
+          "merged": 0,
+          "commits": 0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "repos": [
+        {
+          "repo": "openapi-cpp-scaffolding",
+          "created": 1,
+          "merged": 1,
+          "commits": 0
+        }
+      ]
     }
   ],
   "branches": {
