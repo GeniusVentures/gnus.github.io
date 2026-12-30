@@ -13,29 +13,6 @@
   ],
   "days": [
     {
-      "date": "2026-12-15",
-      "repos": [
-        {
-          "repo": "SuperGenius",
-          "created": 1,
-          "merged": 1,
-          "commits": 6
-        },
-        {
-          "repo": "GeniusSDK",
-          "created": 0,
-          "merged": 0,
-          "commits": 1
-        },
-        {
-          "repo": "thirdparty",
-          "created": 0,
-          "merged": 0,
-          "commits": 1
-        }
-      ]
-    },
-    {
       "date": "2026-12-16",
       "repos": [
         {
@@ -193,6 +170,35 @@
         {
           "repo": "openapi-cpp-scaffolding",
           "created": 1,
+          "merged": 1,
+          "commits": 0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "repos": [
+        {
+          "repo": "SuperGenius",
+          "created": 3,
+          "merged": 0,
+          "commits": 0
+        },
+        {
+          "repo": "GeniusCognitiveSystem",
+          "created": 1,
+          "merged": 0,
+          "commits": 0
+        },
+        {
+          "repo": "GeniusNetwork",
+          "created": 0,
+          "merged": 0,
+          "commits": 1
+        },
+        {
+          "repo": "openapi-cpp-scaffolding",
+          "created": 0,
           "merged": 1,
           "commits": 0
         }
