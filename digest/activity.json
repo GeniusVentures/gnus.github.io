@@ -13,23 +13,6 @@
   ],
   "days": [
     {
-      "date": "2026-12-16",
-      "repos": [
-        {
-          "repo": "SuperGenius",
-          "created": 1,
-          "merged": 0,
-          "commits": 1
-        },
-        {
-          "repo": "openapi-cpp-scaffolding",
-          "created": 1,
-          "merged": 1,
-          "commits": 1
-        }
-      ]
-    },
-    {
       "date": "2026-12-17",
       "repos": [
         {
@@ -197,10 +180,33 @@
           "commits": 1
         },
         {
+          "repo": "thirdparty",
+          "created": 1,
+          "merged": 1,
+          "commits": 2
+        },
+        {
           "repo": "openapi-cpp-scaffolding",
           "created": 0,
           "merged": 1,
           "commits": 0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "repos": [
+        {
+          "repo": "SuperGenius",
+          "created": 3,
+          "merged": 0,
+          "commits": 0
+        },
+        {
+          "repo": "thirdparty",
+          "created": 1,
+          "merged": 1,
+          "commits": 2
         }
       ]
     }
