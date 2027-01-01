@@ -13,29 +13,6 @@
   ],
   "days": [
     {
-      "date": "2026-12-17",
-      "repos": [
-        {
-          "repo": "SuperGenius",
-          "created": 0,
-          "merged": 0,
-          "commits": 3
-        },
-        {
-          "repo": "GeniusSDK",
-          "created": 0,
-          "merged": 0,
-          "commits": 2
-        },
-        {
-          "repo": "openapi-cpp-scaffolding",
-          "created": 0,
-          "merged": 0,
-          "commits": 1
-        }
-      ]
-    },
-    {
       "date": "2026-12-18",
       "repos": [
         {
@@ -209,6 +186,10 @@
           "commits": 2
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "repos": []
     }
   ],
   "branches": {
